@@ -1,0 +1,16 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Executa o rsfe (Rust Source File Encoding Fixer)
+./target/release/rsfe
+
+# Se o rsfe falhar, impede o commit
+if [ $? -ne 0 ]; then
+    echo "❌ rsfe falhou. Corrija os erros antes de commitar."
+    exit 1
+fi
+
+# Re-adiciona os arquivos modificados ao stage
+git add -u
+
+exit 0
